@@ -1,0 +1,205 @@
+{
+  "id": "default",
+  "version": 1,
+  "meta": {
+    "title": "paperdeck · sample",
+    "createdAt": "2026-05-29T08:14:20.633Z"
+  },
+  "design": {
+    "palette": {
+      "bg": "#F2F4EE",
+      "text": "#1B1B1B",
+      "accent": "#1F4D3D",
+      "muted": "#8A8A8A",
+      "subtle": "#C7CCC1",
+      "gold": "#C99A3F",
+      "darkBand": "#0E2820",
+      "greenBand": "#1F4D3D",
+      "softBox": "#E5EAE0"
+    },
+    "fonts": {
+      "display": "'Songti TC','Songti SC','Noto Serif TC','Source Han Serif TC',serif",
+      "body": "'Songti TC','Songti SC','Noto Serif TC','Source Han Serif TC',serif"
+    }
+  },
+  "pages": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "hero": "paperdeck",
+      "subtitle": "JSON-as-source slide framework",
+      "body": "Write decks in one file. Edit in browser, via agent, or in VS Code.",
+      "footer_left": "An open experiment",
+      "footer_right": "Sample deck · feel free to remix"
+    },
+    {
+      "id": "problem",
+      "layout": "content",
+      "eyebrow_zh": "問題",
+      "eyebrow_en": "THE PROBLEM",
+      "heading": "做 deck 的工具,\n各自為政。",
+      "bullets": [
+        [
+          { "text": "Keynote / PPT 漂亮但" },
+          { "text": "不能跟 agent 協作", "emphasis": true }
+        ],
+        [
+          { "text": "Gamma 有 AI 但" },
+          { "text": "deck 鎖在他們 server", "emphasis": true }
+        ],
+        [
+          { "text": "純 code 框架(Slidev / Reveal)" },
+          { "text": "對非工程師太不友善", "emphasis": true }
+        ],
+        [
+          { "text": "中間沒人填,所以你的 deck workflow 永遠卡在 copy-paste" }
+        ]
+      ],
+      "footer_band": {
+        "variant": "why-now",
+        "eyebrow": "Why now",
+        "body": [
+          { "text": "Coding agent 變主流的這年," },
+          { "text": "deck 不該還在用滑鼠拖框。", "emphasis": true }
+        ]
+      }
+    },
+    {
+      "id": "story",
+      "layout": "story",
+      "eyebrow_zh": "起點",
+      "eyebrow_en": "OUR WHY",
+      "lines": [
+        { "text": "做完一份 deck,改字要切 Keynote,改色要切設計工具," },
+        { "text": "拉 AI 幫忙又要切到別的 app,東西散在三個地方。" },
+        { "text": "我們想:deck 應該就是一個檔案。", "emphasis": true },
+        { "text": "agent 寫得進、人改得動、PPT 出得來、URL 分享得開。" },
+        { "text": "於是有了 paperdeck。", "emphasis": true }
+      ],
+      "footnote": "JSON 就是 deck,renderer 是 React,編輯器在瀏覽器內。"
+    },
+    {
+      "id": "solution",
+      "layout": "two-col",
+      "eyebrow_zh": "解法",
+      "eyebrow_en": "THE SOLUTION",
+      "heading": "一份 deck.json,\n三種編輯入口。",
+      "subtitle": "— 看 / 改 / 部署,工具一致 —",
+      "col_left": {
+        "title": "Source",
+        "bullets": [
+          [
+            { "text": "唯一檔:" },
+            { "text": "deck.json", "emphasis": true }
+          ],
+          [
+            { "text": "Zod schema 確保結構正確,寫壞會立刻被擋下" }
+          ],
+          [
+            { "text": "Git diff 看得懂,版本控制乾淨" }
+          ]
+        ]
+      },
+      "col_right": {
+        "title": "Editors",
+        "star": true,
+        "bullets": [
+          [
+            { "text": "Agent" },
+            { "text": "(Claude / Gemini / Codex / Cursor 都吃)", "emphasis": true }
+          ],
+          [
+            { "text": "Web editor" },
+            { "text": " — 點 / 拖 / Cmd+V", "emphasis": true }
+          ],
+          [
+            { "text": "VS Code 直接編 JSON" }
+          ]
+        ]
+      },
+      "footer_band": {
+        "variant": "red-line",
+        "title": "守住設計紀律",
+        "subtitle": "schema 鎖住排版,避免亂飛字體",
+        "cells": [
+          { "label": "Layouts", "body": "8 種固定 layout" },
+          { "label": "Palette", "body": "9 個 token,全 deck 一致" },
+          { "label": "Type scale", "body": "5 級字級,可調但不亂" },
+          { "label": "Output", "body": "HTML / PDF / PPTX" }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "layout": "numbered-list",
+      "eyebrow_zh": "用法",
+      "eyebrow_en": "HOW IT WORKS",
+      "heading": "三步開始用。",
+      "items": [
+        {
+          "num": "1",
+          "title": "Clone + 跑起來",
+          "body": "git clone → pnpm install → pnpm dev,localhost:3000 就有預設 deck"
+        },
+        {
+          "num": "2",
+          "title": "編輯",
+          "body": "瀏覽器 /edit 點來改、或叫 agent「幫我加一頁講 X」、或開 VS Code 直接編"
+        },
+        {
+          "num": "3",
+          "title": "輸出 + 分享",
+          "body": "PPT 按鈕匯出 .pptx / 瀏覽器 ⌘P 印 PDF / vercel deploy 公開 URL"
+        },
+        {
+          "num": "4",
+          "title": "持續迭代",
+          "body": "改完 deck.json → git commit → push → Vercel 自動部署,評審看到的永遠是最新版"
+        }
+      ],
+      "footer_band": {
+        "variant": "stats",
+        "cells": [
+          { "big": "8", "label": "Layouts" },
+          { "big": "0", "label": "Backend 依賴" },
+          { "big": "$0", "label": "月費" }
+        ],
+        "footnote": "Vercel 免費 tier 夠 95% 個人使用。 image base64 embed,單 deck < 10MB 隨便放。"
+      }
+    },
+    {
+      "id": "outro",
+      "layout": "traction",
+      "eyebrow_zh": "下一步",
+      "eyebrow_en": "WHAT'S NEXT",
+      "heading": "你現在看到的這頁,就是用 paperdeck 做的。",
+      "progress_bullets": [
+        [
+          { "text": "8 種 layout + footer band 4 變體,全可編可匯出" }
+        ],
+        [
+          { "text": "Web editor:" },
+          { "text": "drag-drop / Cmd+V / undo-redo / 縮圖 sidebar", "emphasis": true }
+        ],
+        [
+          { "text": "Agent skills:" },
+          { "text": "create-deck / deck-schema / export-pptx / apply-edits", "emphasis": true }
+        ],
+        [
+          { "text": "Roadmap: 選文字 toolbar、講者備註、字型嵌入 PPT" }
+        ]
+      ],
+      "team_card": {
+        "lines": [
+          "Code is open",
+          "Bring your own agent",
+          "make decks again"
+        ],
+        "highlight_last": true
+      },
+      "vision": [
+        { "text": "Deck 就應該是一個檔案。" }
+      ]
+    }
+  ]
+}
